@@ -1,8 +1,9 @@
 import json
 import matplotlib.pyplot as plt
 
-valueTypeSize = "1024"
-with open("D:\\Projects\\Benchmarks\\mapAndSize\\results" + valueTypeSize + ".json") as f:
+keyTypeSize = "256"
+valueTypeSize = "256"
+with open("benchmarkResults/benchmark" + keyTypeSize + "x" + valueTypeSize + ".json") as f:
     data = json.load(f)
 
 bench_data = {}
@@ -15,8 +16,6 @@ for bench in data["benchmarks"]:
         bench_data[name] = []
     bench_data[name].append((size, time_ns))
 
-bench_data.pop('StdMap')
-
 plt.figure(figsize=(30,10))
 for name, points in bench_data.items():
     sizes, times = zip(*points)
@@ -24,7 +23,8 @@ for name, points in bench_data.items():
 
 plt.xlabel('Number of elements')
 plt.ylabel('Time (ns)')
-plt.title('One elements access time. Value type size = {} (bytes)'.format(valueTypeSize))
+plt.title('One elements access time. Key type size = {} (bytes). Value type size = {} (bytes)'
+          .format(keyTypeSize, valueTypeSize))
 plt.grid(True, which='both', linestyle='--', alpha=0.5)
 plt.legend()
 plt.show()

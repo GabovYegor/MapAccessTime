@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mapAndSize)
+project(BenchmarkMapsAccessTime)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -10,7 +10,9 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/google/benchmark.git
     GIT_TAG main
 )
+set(BENCHMARK_ENABLE_TESTING OFF)
 FetchContent_MakeAvailable(benchmark)
+
 
 FetchContent_Declare(
     absl
@@ -19,11 +21,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(absl)
 
-add_executable(mapAndSize
-    main.cpp
+add_executable(BenchmarkMapsAccessTime
+    benchmarkMapsAccessTime.cpp
 )
 
-target_link_libraries(mapAndSize
+target_link_libraries(BenchmarkMapsAccessTime
     PRIVATE
     benchmark::benchmark
     absl::flat_hash_set
