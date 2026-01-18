@@ -1,9 +1,12 @@
 import json
 import matplotlib.pyplot as plt
 
-keyTypeSize = "256"
-valueTypeSize = "256"
-with open("benchmarkResults/benchmark" + keyTypeSize + "x" + valueTypeSize + ".json") as f:
+findProbability = "90"
+keyTypeSize = "16"
+valueTypeSize = "16"
+
+with open("benchmarkOutput/BenchmarkFindProbability" + findProbability
+          + "KeySize" + keyTypeSize + "ValueSize" + valueTypeSize + ".json") as f:
     data = json.load(f)
 
 bench_data = {}
@@ -16,6 +19,12 @@ for bench in data["benchmarks"]:
         bench_data[name] = []
     bench_data[name].append((size, time_ns))
 
+# bench_data.pop('AbslFlatMap')
+# bench_data.pop('AbslNodeMap')
+# bench_data.pop('StdUnorderedMap')
+bench_data.pop('StdMap')
+bench_data.pop('AbslBTreeMap')
+
 plt.figure(figsize=(30,10))
 for name, points in bench_data.items():
     sizes, times = zip(*points)
@@ -23,8 +32,9 @@ for name, points in bench_data.items():
 
 plt.xlabel('Number of elements')
 plt.ylabel('Time (ns)')
-plt.title('One elements access time. Key type size = {} (bytes). Value type size = {} (bytes)'
-          .format(keyTypeSize, valueTypeSize))
+plt.title('One elements access time. Probability of finding an element = {}%. '
+          'Key type size = {} (bytes). Value type size = {} (bytes)'
+          .format(findProbability, keyTypeSize, valueTypeSize))
 plt.grid(True, which='both', linestyle='--', alpha=0.5)
 plt.legend()
 plt.show()
